@@ -1,0 +1,152 @@
+---
+layout: default
+---
+<section class="hero" aria-label="Introduction">
+  <canvas class="hero-canvas" id="flow-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+      <h1 class="hero-name">
+        {{ site.first_name }}
+        <span>{{ site.last_name }}</span>
+      </h1>
+      {% if page.role %}<p class="hero-role">{{ page.role }}</p>{% endif %}
+      {% if page.affiliation %}
+        <p class="hero-affiliation">
+          {{ page.affiliation }}
+          {% if page.affiliation_next %}
+            <span class="affiliation-next"><span class="status-dot" aria-hidden="true"></span>{{ page.affiliation_next }}</span>
+          {% endif %}
+        </p>
+      {% endif %}
+      {% if page.tagline %}<p class="hero-tagline">{{ page.tagline }}</p>{% endif %}
+      {% if page.actions %}
+        <div class="hero-actions">
+          {% for action in page.actions %}
+            <a class="{% if forloop.first %}btn-solid{% else %}btn-line{% endif %}" href="{{ action.url | relative_url }}">
+              {{- action.label }} <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% if page.portrait %}
+      <figure class="hero-portrait{% if page.portrait_dark %} has-dark{% endif %}">
+        {% assign portrait_path = page.portrait | prepend: 'assets/img/' %}
+        <div class="portrait-light">
+          {% include figure.liquid loading="eager" path=portrait_path sizes="260px" alt=page.portrait_alt cache_bust=true %}
+        </div>
+        {% if page.portrait_dark %}
+          {% assign portrait_dark_path = page.portrait_dark | prepend: 'assets/img/' %}
+          <div class="portrait-dark">
+            {% include figure.liquid loading="lazy" path=portrait_dark_path sizes="260px" alt=page.portrait_alt cache_bust=true %}
+          </div>
+        {% endif %}
+      </figure>
+    {% endif %}
+  </div>
+</section>
+
+{% if page.grant %}
+  <aside class="grant-band reveal" aria-label="ERC {{ page.grant.label }}">
+    <div class="grant-logo">
+      <img class="logo-light" src="{{ page.grant.logo | relative_url }}" alt="{{ page.grant.acronym }} project logo">
+      {% if page.grant.logo_dark %}<img class="logo-dark" src="{{ page.grant.logo_dark | relative_url }}" alt="{{ page.grant.acronym }} project logo">{% endif %}
+      {% if page.grant.quote %}
+        <blockquote class="grant-quote">
+          {% if page.grant.quote_url %}<a href="{{ page.grant.quote_url }}" target="_blank" rel="noopener noreferrer">{% endif %}<em>“{{ page.grant.quote }}”</em>{% if page.grant.quote_url %}</a>{% endif %}
+        </blockquote>
+      {% endif %}
+    </div>
+    <div class="grant-body">
+      <p class="eyebrow">ERC {{ page.grant.label }} · {{ page.grant.start }}</p>
+      <h2><span>{{ page.grant.acronym }}</span> — {{ page.grant.title }}</h2>
+      {% if page.grant.text %}<p>{{ page.grant.text }}</p>{% endif %}
+      {% if page.grant.link %}
+        <a class="more-link-inline" href="{{ page.grant.link.url | relative_url }}"
+          >{{ page.grant.link.label }} <i class="fa-solid fa-arrow-right"></i
+        ></a>
+      {% endif %}
+    </div>
+    <div class="grant-funder">
+      <img src="{{ page.grant.funder_logo | relative_url }}" alt="European Research Council">
+    </div>
+  </aside>
+{% endif %}
+
+{% assign n = 0 %}
+
+<section class="home-section reveal" id="about">
+  {% assign n = n | plus: 1 %}
+  <div class="section-label">About</div>
+  <div class="section-body">{{ content }}</div>
+</section>
+
+{% if page.research %}
+  <section class="home-section reveal" id="research">
+    {% assign n = n | plus: 1 %}
+    <div class="section-label">Research</div>
+    <div class="section-body">
+      <h2>{{ page.research.title }}</h2>
+      {% if page.research.intro %}<p>{{ page.research.intro }}</p>{% endif %}
+      <ul class="topic-list">
+        {% for t in site.data.research %}
+          <li>
+            {% if t.page %}
+              <a href="{{ '/research/' | append: t.id | append: '/' | relative_url }}">
+            {% else %}
+              <a href="{{ '/research/' | relative_url }}">
+            {% endif %}
+            <span class="topic-list-title">{{ t.title }}</span>
+            <span class="topic-list-short">{{ t.short }}</span>
+            <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="more-link">
+        <a href="{{ '/research/' | relative_url }}">Explore the research <i class="fa-solid fa-arrow-right"></i></a>
+      </p>
+    </div>
+  </section>
+{% endif %}
+
+{% if page.news %}
+  <section class="home-section reveal" id="news">
+    {% assign n = n | plus: 1 %}
+    <div class="section-label">News</div>
+    <div class="section-body">
+      <h2>{{ page.news.title }}</h2>
+      {% include news-items.liquid limit=page.news.limit %}
+      <p class="more-link"><a href="{{ '/news/' | relative_url }}">All news <i class="fa-solid fa-arrow-right"></i></a></p>
+    </div>
+  </section>
+{% endif %}
+
+<script defer src="{{ '/assets/js/flowfield.js' | relative_url | bust_file_cache }}"></script>
+
+{%- comment -%} Structured data for search engines: who the site is about. {%- endcomment -%}
+{%- assign s = site.data.socials -%}
+{%- capture person_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ person_name | jsonify }},
+    "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }},
+    "image": {{ page.portrait | prepend: '/assets/img/' | prepend: site.baseurl | prepend: site.url | jsonify }},
+    "jobTitle": {{ page.role | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Modena and Reggio Emilia"
+    },
+    "knowsAbout": ["Multiphase turbulence", "Fluid mechanics", "Direct numerical simulation", "Interface dynamics", "Volume of Fluid", "GPU computing", "High-performance computing"],
+    "sameAs": [
+      "https://scholar.google.com/citations?user={{ s.scholar_userid }}",
+      "https://orcid.org/{{ s.orcid_id }}",
+      "https://www.linkedin.com/in/{{ s.linkedin_username }}",
+      "https://github.com/{{ s.github_username }}"
+    ]
+  }
+</script>

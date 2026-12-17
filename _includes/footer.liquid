@@ -1,0 +1,35 @@
+{%- assign c = site.data.contact -%}
+{%- assign s = site.data.socials -%}
+<footer class="site-footer" role="contentinfo">
+  <div class="container site-footer-inner">
+    <a class="footer-place" href="{{ c.map }}" target="_blank" rel="noopener" title="{{ c.city }}">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>{{ c.place }}</span>
+    </a>
+    <nav class="footer-links" aria-label="Contact and profiles">
+      <a href="mailto:{{ c.email }}" title="Email"><i class="fa-solid fa-envelope"></i><span>{{ c.email }}</span></a>
+      {% if s.scholar_userid %}
+        <a href="https://scholar.google.com/citations?user={{ s.scholar_userid }}" target="_blank" rel="noopener" title="Google Scholar"
+          ><i class="ai ai-google-scholar"></i
+        ></a>
+      {% endif %}
+      {% if s.orcid_id %}
+        <a href="https://orcid.org/{{ s.orcid_id }}" target="_blank" rel="noopener" title="ORCID"><i class="ai ai-orcid"></i></a>
+      {% endif %}
+      {% if s.github_username %}
+        <a href="https://github.com/{{ s.github_username }}" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      {% endif %}
+      {% if s.linkedin_username %}
+        <a href="https://www.linkedin.com/in/{{ s.linkedin_username }}" target="_blank" rel="noopener" title="LinkedIn"
+          ><i class="fa-brands fa-linkedin"></i
+        ></a>
+      {% endif %}
+    </nav>
+    <span class="footer-copy">&copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</span>
+  </div>
+</footer>
+{% if jekyll.environment == "production" and site.cloudflare_beacon_token %}
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_beacon_token }}"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+{% endif %}

@@ -1,0 +1,155 @@
+# Minimal CV used by _layouts/cv-minimal.liquid
+# Each section has a title and either `text`, `entries` (when/what/where/details) or `items` (short tags).
+
+headline: Researcher in fluid mechanics and computational physics · soon joining the University of Parma (UNIPR)
+
+sections:
+  - title: Academic positions
+    entries:
+      - when: "2023 – present"
+        what: Associate Professor
+        where: University of Modena and Reggio Emilia, Modena, Italy
+      - when: "2022 – 2023"
+        what: Postdoctoral Research Fellow
+        where: National Institute for Nuclear Physics (INFN), Turin Division, Italy
+      - when: "2020 – 2022"
+        what: Postdoctoral Researcher
+        where: Engineering Mechanics, Royal Institute of Technology (KTH), Stockholm, Sweden
+      - when: "2019 – 2020"
+        what: Contract Researcher (Ingénieur de recherche)
+        where: Institut Jean Le Rond d'Alembert, Sorbonne Université, Paris, France
+      - when: "2018"
+        what: Visiting Scholar
+        where: Institut Jean Le Rond d'Alembert, Sorbonne Université, Paris, France
+      - when: "2013"
+        what: Visiting Scholar
+        where: Center for Automotive Research, The Ohio State University, Columbus, OH, USA
+
+  - title: Industry
+    entries:
+      - when: "2014 – 2015"
+        what: Innovation Discipline Specialist
+        where: Centro Ricerche Fiat, Turin, Italy
+
+  - title: Education
+    entries:
+      - when: "2019"
+        what: PhD in Propulsion Systems in Means of Transportation
+        where: Universitat Politècnica de València, Spain
+      - when: "2017"
+        what: Master's Degree in Reciprocating Internal Combustion Engines
+        where: Universitat Politècnica de València, Spain
+      - when: "2014"
+        what: Master's Degree in Mechanical Engineering
+        where: University of Parma, Italy
+      - when: "2011"
+        what: Bachelor's Degree in Mechanical Engineering
+        where: University of Parma, Italy
+
+  - title: Publications
+    text: >
+      24 peer-reviewed journal articles — including Journal of Fluid Mechanics, Physical Review Fluids, Communications Physics and
+      Computer Physics Communications — and 16 conference contributions.
+      See the [full list of publications](../publications/).
+
+  - title: Research projects
+    entries:
+      - when: "2027 –"
+        what: "ERC Starting Grant — SO-WHaT"
+        where: Study Of the multiscale interactions between Wave turbulence and HydrodynAmic Turbulence
+      - when: "2020 – 2021"
+        what: EUROfusion (projects 2020-C39 JET, 2020-C40 JET)
+        where: Development of a code for simulating the melting of metallic limiters in tokamak reactors
+      - when: "2013 – present"
+        what: Industrial research projects
+        where: Participation in several research projects in collaboration with industrial partners
+
+  - title: HPC allocations
+    entries:
+      - when: "2023"
+        what: Formation and growth of wind waves — PI
+        where: ISCRA-B, 3.1M CPU core-hours on Galileo100 @ CINECA
+      - when: "2022"
+        what: Anisotropy in turbulent emulsions — Co-PI
+        where: EuroHPC, 3.58M GPU node-hours on MeluXina @ LuxProvide
+      - when: "2021"
+        what: Multiphase Rayleigh–Bénard convection
+        where: PRACE, 51.4M core-hours on Marconi100 @ CINECA
+      - when: "2015 – 2018"
+        what: Five allocations on DNS of atomization
+        where: MareNostrum3/4 (RES), Titan (Oak Ridge), Vesta (Argonne)
+
+  - title: Awards & honours
+    entries:
+      - when: "2022"
+        what: Extraordinary Doctoral Thesis Award
+        where: Universitat Politècnica de València
+      - when: "2018"
+        what: ILASS Paul Eisenklam Travel and Research Award for Young Researchers (PETRA)
+      - when: "2018"
+        what: Fellowship for international exchange
+        where: Universitat Politècnica de València
+
+  - title: Open-source codes
+    entries:
+      - when: "FluTAS"
+        what: Fluid Transport Accelerated Solver — co-author
+        where: Modular multiphysics Volume-of-Fluid code for multiphase flows, running on CPUs and GPUs
+        link:
+          label: github.com/Multiphysics-Flow-Solvers/FluTAS
+          url: https://github.com/Multiphysics-Flow-Solvers/FluTAS
+      - when: "PARIS"
+        what: PArallel Robust Interface Simulator — co-author
+        where: High-accuracy Volume-of-Fluid and Front-Tracking methods for multiphase flow simulations
+        link:
+          label: ParisSimulator
+          url: http://www.ida.upmc.fr/~zaleski/paris/
+
+  - title: Teaching
+    entries:
+      - when: "2025/26"
+        what: Biofluid Dynamics — course instructor (48 h, 6 ECTS)
+        where: Master's Degree in Biomedical Engineering, University of Modena and Reggio Emilia
+      - when: "2023 – 2025"
+        what: Turbulence (30 h, 3 ECTS)
+        where: Master's Degree in Vehicle Engineering, University of Modena and Reggio Emilia
+      - when: "2023 – 2025"
+        what: Simulation and Modelling of Turbulent Flows (30 h, 3 ECTS)
+        where: Master's Degree in Vehicle Engineering, University of Modena and Reggio Emilia
+      - when: "2022, 2024"
+        what: "PhD course: From fundamental research on turbulence to CFD applications (12 h, 3 ECTS)"
+      - when: "2016 – 2019"
+        what: Teaching assistant
+        where: Thermal Engines, Combustion, Numerical and Experimental Fluid Mechanics — Universitat Politècnica de València
+
+  - title: Invited seminars
+    entries:
+      - when: "Feb 2025"
+        what: Laboratoire de Mécanique des Fluides de Lille, France
+      - when: "Apr 2024"
+        what: 32nd ADA-PC Meeting (CISM), Udine, Italy
+      - when: "Feb 2023"
+        what: University of Rome Tor Vergata, Italy
+      - when: "Nov 2022"
+        what: LISN, Université Paris-Saclay, France
+      - when: "Nov 2022"
+        what: Unité de Mécanique de Lille, Université de Lille, France
+      - when: "Feb 2021"
+        what: Institut Jean le Rond d'Alembert, Sorbonne Université, Paris, France
+
+  - title: Peer review
+    entries:
+      - when: "2014 – present"
+        what: Reviewer for scientific journals
+        where: >
+          Journal of Fluid Mechanics, Physical Review Letters, Physical Review Fluids, International Journal of Multiphase Flow,
+          Theoretical and Computational Fluid Dynamics, AIChE Journal, European Journal of Mechanics B/Fluids,
+          Flow, Turbulence and Combustion, Journal of Computational Physics
+
+  - title: Languages
+    items:
+      - Italian (native)
+      - English (fluent)
+      - Spanish (fluent)
+      - French (good)
+      - German (basic)

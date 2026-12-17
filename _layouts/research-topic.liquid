@@ -1,0 +1,103 @@
+---
+layout: default
+---
+{%- assign topics = site.data.research | where: 'page', true -%}
+{%- assign t = site.data.research | where: 'id', page.topic | first -%}
+{%- for x in topics -%}
+  {%- if x.id == t.id -%}
+    {%- assign idx = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign prev_i = idx | minus: 1 -%}
+{%- assign next_i = idx | plus: 1 -%}
+
+<header class="page-hero topic-hero">
+  <p class="eyebrow"><a href="{{ '/research/' | relative_url }}">Research</a></p>
+  <h1 class="page-title">{{ t.title }}</h1>
+  {% if t.intro %}<p class="page-intro">{{ t.intro }}</p>{% endif %}
+  {% if t.note %}<p class="topic-note"><strong>{{ t.note }}</strong></p>{% endif %}
+  {% if t.links %}
+    <div class="topic-hero-meta">
+      {% comment %} Tags hidden on research pages.
+      {% if t.tags %}
+        <ul class="tags">
+          {% for tag in t.tags %}<li>{{ tag }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% endcomment %}
+      {% if t.links %}
+        <p class="research-links">
+          {% for link in t.links %}
+            <a class="btn-line" href="{{ link.url }}" target="_blank" rel="noopener"
+              >{{ link.label }} <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i
+            ></a>
+          {% endfor %}
+        </p>
+      {% endif %}
+    </div>
+  {% endif %}
+</header>
+
+{% if t.feature %}
+  <figure class="topic-feature reveal">
+    {% include research-media.liquid m=t.feature autoplay=true label=t.title %}
+    {% if t.feature.caption %}<figcaption>{{ t.feature.caption }}</figcaption>{% endif %}
+  </figure>
+{% endif %}
+
+<div class="study-list">
+  {% comment %} Newest first; studies without a year (ongoing work) on top. {% endcomment %}
+  {% assign studies_sorted = t.studies | sort: "year", "last" | reverse %}
+  {% for study in studies_sorted %}
+    <article class="study reveal">
+      <div class="study-meta">
+        {% if study.year %}<span class="study-year">{{ study.year }}</span>{% endif %}
+        <span class="study-venue">{{ study.venue }}</span>
+      </div>
+      <div class="study-body">
+        <h2>{{ study.title }}</h2>
+        {% if study.abstract %}<p class="study-abstract">{{ study.abstract }}</p>{% endif %}
+        {% if study.url %}
+          <a class="more-link-inline" href="{{ study.url }}" target="_blank" rel="noopener"
+            >Read the paper <i class="fa-solid fa-arrow-up-right-from-square"></i
+          ></a>
+        {% endif %}
+      </div>
+      {% for row in study.rows %}
+        <figure class="figure-row{% if row.narrow %} is-narrow{% endif %}" style="--cols: {{ row.items.size }}">
+          <div class="figure-row-items">
+            {% for m in row.items %}
+              <div class="figure-row-item">
+                {% include research-media.liquid m=m autoplay=true controls=true label=study.title %}
+              </div>
+            {% endfor %}
+          </div>
+          {% if row.caption %}<figcaption>{{ row.caption }}</figcaption>{% endif %}
+        </figure>
+      {% endfor %}
+    </article>
+  {% endfor %}
+</div>
+
+<nav class="topic-nav" aria-label="Research topics">
+  {% if prev_i >= 0 %}
+    {% assign p = topics[prev_i] %}
+    <a class="topic-nav-prev" href="{{ '/research/' | append: p.id | append: '/' | relative_url }}"
+      ><span>Previous</span>{{ p.title }}</a
+    >
+  {% else %}
+    <span></span>
+  {% endif %}
+  <a class="topic-nav-all" href="{{ '/research/' | relative_url }}">All research</a>
+  {% if next_i < topics.size %}
+    {% assign q = topics[next_i] %}
+    <a class="topic-nav-next" href="{{ '/research/' | append: q.id | append: '/' | relative_url }}"
+      ><span>Next</span>{{ q.title }}</a
+    >
+  {% else %}
+    <span></span>
+  {% endif %}
+</nav>
+
+{% include autoplay-videos.liquid %}
+<script defer src="{{ '/assets/js/flowfield.js' | relative_url | bust_file_cache }}"></script>

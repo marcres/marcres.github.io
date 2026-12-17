@@ -1,0 +1,87 @@
+---
+layout: default
+---
+<header class="page-hero">
+  {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+  <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
+  {% if page.intro %}<p class="page-intro">{{ page.intro }}</p>{% endif %}
+</header>
+
+{% if page.status %}
+  <aside class="status-note">
+    <span class="status-dot" aria-hidden="true"></span>
+    <div>{{ page.status | markdownify }}</div>
+  </aside>
+{% endif %}
+
+{% assign positions = site.positions | sort: 'order' %}
+{% if positions.size > 0 %}
+  <section class="page-block reveal" id="positions">
+    <div class="section-label">Open positions</div>
+    <div class="section-body">
+      <h2>{{ page.positions_title | default: 'Open positions' }}</h2>
+      {% if page.positions_intro %}<p>{{ page.positions_intro }}</p>{% endif %}
+      <div class="position-list">
+        {% for pos in positions %}
+          <a class="position-card" href="{{ pos.url | relative_url }}">
+            <div class="position-card-meta">
+              <span class="position-level">{{ pos.level }}</span>
+              <span>Estimated start: {{ pos.start }}</span>
+            </div>
+            <h3>{{ pos.title }}</h3>
+            <p>{{ pos.summary }}</p>
+            <span class="position-more">Read the description <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% for block in page.blocks %}
+  <section class="page-block reveal">
+    <div class="section-label">{{ block.label }}</div>
+    <div class="section-body">
+      <h2>{{ block.title }}</h2>
+      {% if block.text %}<p>{{ block.text }}</p>{% endif %}
+      {% if block.cards %}
+        <div class="theme-grid{% if block.cards.size == 3 %} cols-3{% endif %}">
+          {% for card in block.cards %}
+            <article class="theme-card">
+              {% if card.kicker %}<span class="theme-index">{{ card.kicker }}</span>{% endif %}
+              <h3>{{ card.title }}</h3>
+              <p>{{ card.text }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if block.list %}
+        <div class="join-grid">
+          {% for item in block.list %}
+            <div class="join-item">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.text }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if block.steps %}
+        <ol class="steps">
+          {% for step in block.steps %}
+            <li>
+              <strong>{{ step.title }}</strong>
+              <span>{{ step.text }}</span>
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+      {% if block.cta %}
+        <a class="btn-solid" href="{{ block.cta.url }}">{{ block.cta.label }} <i class="fa-solid fa-arrow-right"></i></a>
+      {% endif %}
+    </div>
+  </section>
+{% endfor %}
+
+{% if content != blank %}<div class="page-prose">{{ content }}</div>{% endif %}
+
+<script defer src="{{ '/assets/js/flowfield.js' | relative_url | bust_file_cache }}"></script>

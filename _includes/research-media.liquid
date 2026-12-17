@@ -1,0 +1,38 @@
+{%- comment -%} Renders one media item. Params: m (item with type/src/poster/alt), autoplay (bool), controls (bool) {%- endcomment -%}
+{%- assign m = include.m -%}
+{%- if m.type == 'video' -%}
+  {%- assign vbg = m.bg | default: 'light' -%}
+  <video
+    class="vid vid-bg-{{ vbg }}{% if site.data.display.invert_videos %} vid-invertible{% endif %}"
+    {% unless m.webm %}
+      src="{{ m.src | prepend: 'assets/' | relative_url }}"
+    {% endunless %}
+    {% if m.poster %}
+      poster="{{ m.poster | prepend: 'assets/' | relative_url }}"
+    {% endif %}
+    muted
+    loop
+    playsinline
+    preload="none"
+    {% if include.autoplay %}
+      data-autoplay
+    {% endif %}
+    {% if include.controls %}
+      controls
+    {% endif %}
+    aria-label="{{ m.alt | default: include.label | escape }}"
+  >
+    {%- if m.webm -%}
+      <source src="{{ m.webm | prepend: 'assets/' | relative_url }}" type="video/webm">
+      <source src="{{ m.src | prepend: 'assets/' | relative_url }}" type="video/mp4">
+    {%- endif -%}
+  </video>
+{%- else -%}
+  {%- assign alt = m.alt | default: include.label | escape -%}
+  {%- if m.dark_src -%}
+    <img class="only-light" src="{{ m.src | prepend: 'assets/' | relative_url }}" alt="{{ alt }}" loading="lazy">
+    <img class="only-dark" src="{{ m.dark_src | prepend: 'assets/' | relative_url }}" alt="{{ alt }}" loading="lazy">
+  {%- else -%}
+    <img{% if m.src contains 'panels/' %} class="is-plot"{% elsif m.light_card %} class="light-card"{% endif %} src="{{ m.src | prepend: 'assets/' | relative_url }}" alt="{{ alt }}" loading="lazy">
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<header class="page-hero">
+  <p class="eyebrow"><a href="{{ '/join/' | relative_url }}">Open positions</a></p>
+  <h1 class="page-title">{{ page.title }}</h1>
+  {% if page.summary %}<p class="page-intro">{{ page.summary }}</p>{% endif %}
+</header>
+
+<dl class="position-meta">
+  {% if page.level %}<div><dt>Level</dt><dd>{{ page.level }}</dd></div>{% endif %}
+  {% if page.start %}<div><dt>Estimated start</dt><dd>{{ page.start }}</dd></div>{% endif %}
+  {% if page.duration %}<div><dt>Duration</dt><dd>{{ page.duration }}</dd></div>{% endif %}
+  {% if page.location %}<div><dt>Location</dt><dd>{{ page.location }}</dd></div>{% endif %}
+</dl>
+
+<article class="position-body">{{ content }}</article>
+
+<p class="more-link"><a href="{{ '/join/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> All opportunities</a></p>
+
+<script defer src="{{ '/assets/js/flowfield.js' | relative_url | bust_file_cache }}"></script>

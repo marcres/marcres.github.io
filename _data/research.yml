@@ -1,0 +1,303 @@
+# Research topics.
+# - Used by the home page (short list), by /research/ (topic cards) and by /research/<id>/ (topic pages).
+# - `page: true` topics get a dedicated page: create _pages/research/<id>.md with `topic: <id>`.
+# - cover:   short muted loop (or image) shown on the /research/ card.
+# - feature: large media at the top of the topic page.
+# - studies[].rows: each row is a line of figures/videos shown side by side, with one caption.
+#   item: { type: image|video, src, poster, alt }   row: { items, caption, narrow: true }
+# Paths are relative to assets/.
+
+- id: multiphase-turbulence
+  page: true
+  title: Multiphase Turbulence & Interface Dynamics
+  short: How droplets and turbulence exchange energy across scales.
+  summary: >
+    Investigated energy cascade dynamics, spatial-temporal scale interactions, and transport phenomena across deformable
+    phase interfaces.
+  tags: [energy cascade, scale interactions, deformable interfaces]
+  cover:
+    type: video
+    src: video/covers/multiphase-cover.mp4
+    webm: video/covers/multiphase-cover.webm
+    bg: none
+    poster: video/covers/multiphase-cover.png
+  intro: >
+    Emulsions — mixtures of two immiscible liquids of similar density — are a clean setting to explore how deformable
+    interfaces and turbulence modulate each other. Interface-resolved simulations let us follow, at every scale, where the
+    energy of the flow goes when droplets break, oscillate and coalesce.
+  feature:
+    type: video
+    src: video/emulsions/modulation-emulsion.mp4
+    webm: video/emulsions/modulation-emulsion.webm
+    bg: none
+    poster: video/emulsions/modulation-emulsion.png
+    caption: >
+      An emulsion in homogeneous and isotropic turbulence: droplets are continuously stretched, broken and merged by the
+      flow, while the turbulent field is shown on the faces of the box through the vorticity modulus.
+  studies:
+    - title: Modulation of homogeneous and isotropic turbulence in emulsions
+      venue: Journal of Fluid Mechanics
+      year: 2022
+      url: https://doi.org/10.1017/jfm.2022.179
+      abstract: >
+        How do droplets change the turbulence that carries them? We simulated emulsions in homogeneous and isotropic
+        turbulence, resolving every interface with the Volume-of-Fluid method, and varied the volume fraction (3–50%), the
+        viscosity ratio (0.01–100) and the Weber number. The interface acts as an additional channel that carries energy
+        from large to small scales and the energy it transports grows in proportion to the
+        total interface area. The droplet-size distribution follows the −10/3 and −3/2 power laws predicted by
+        dimensional arguments.
+      rows:
+        - items:
+            - src: img/research/panels/modulation-6a.png
+              alt: Full scale-by-scale energy budget at 10% volume fraction
+            - src: img/research/panels/modulation-6b.png
+              alt: Non-linear energy transfer for different volume fractions
+          caption: >
+            Left: the full scale-by-scale energy budget at 10% volume fraction — energy injected at the largest scales is
+            absorbed mostly by the non-linear transfer and partly by surface tension. Right: as the volume fraction grows,
+            the non-linear term absorbs less energy at the forcing scale and carries less of it towards the small scales.
+        - items:
+            - src: img/research/panels/modulation-6c.png
+              alt: Energy transfer due to surface tension for different volume fractions
+            - src: img/research/panels/modulation-6d.png
+              alt: Viscous dissipation for different volume fractions
+          caption: >
+            Left: surface tension drains energy from the large scales and releases it around the Hinze scale (dotted line),
+            in proportion to the volume fraction — a second route towards the small scales. Right: in response, viscous
+            dissipation moves to smaller scales as the volume fraction grows.
+
+    - title: The interaction of droplet dynamics and turbulence cascade
+      venue: Communications Physics
+      year: 2023
+      url: https://doi.org/10.1038/s42005-022-01122-8
+      abstract: >
+        The Kolmogorov–Hinze theory predicts the size above which droplets break in turbulence, but it was built for
+        isolated drops. Using space–time spectral statistics, not currently accessible to experiments, we show that the
+        Hinze scale is precisely the scale at which the net energy exchanged through surface tension vanishes. Larger drops
+        preferentially break up, absorbing energy from the flow; smaller ones oscillate and coalesce, giving energy back.
+        Linking the droplet-size distribution to the statistics of dissipation shows that the local energy flux controls
+        fragmentation at large scales.
+      rows:
+        - narrow: true
+          items:
+            - type: video
+              src: video/emulsions/interaction-single-drop.mp4
+              poster: video/emulsions/interaction-single-drop.jpg
+          caption: >
+            Break-up of a single droplet in turbulence. The inset compares the instantaneous energy transfer due to surface
+            tension (dashed) with its average in statistically stationary conditions (solid).
+        - items:
+            - src: img/research/panels/interaction-2a.png
+              alt: Maximum droplet diameter as a function of the energy input
+            - src: img/research/panels/interaction-2b.png
+              alt: Surface-tension energy transfer and droplet-size distribution versus wavenumber
+          caption: >
+            Left: the maximum droplet size follows the Kolmogorov–Hinze scaling only if its prefactor changes with volume
+            fraction and viscosity ratio. Right: the scale at which the surface-tension transfer changes sign separates a
+            break-up-dominated from a coalescence-dominated range, and marks the crossover between the −10/3 and −3/2 laws
+            of the droplet-size distribution.
+
+    - title: Intermittency in turbulent emulsions
+      venue: Journal of Fluid Mechanics
+      year: 2023
+      url: https://doi.org/10.1017/jfm.2023.628
+      abstract: >
+        Small-scale turbulence is dominated by rare, violent events. We measured velocity differences between pairs of
+        points lying in the same phase or on opposite sides of an interface. Interfaces reduce the skewness at small scales,
+        and hence the energy flux towards the dissipation range, yet make multiphase turbulence more intermittent than single-phase
+        turbulence: below the Kolmogorov–Hinze scale the scaling exponents saturate, a signature of strong velocity jumps
+        across the interface. When the droplets are much more viscous than the carrier fluid, the carrier phase recovers
+        single-phase statistics.
+      rows:
+        - narrow: true
+          items:
+            - src: img/research/emulsions/intermittency-render.webp
+              alt: Rendering of droplet interfaces in a turbulent emulsion
+          caption: Droplet interfaces in a turbulent emulsion, with the vorticity field on the faces of the box.
+        - items:
+            - src: img/research/panels/intermittency-5a.png
+              alt: Conditioned velocity-increment PDFs at small separation, 10% volume fraction
+
+            - src: img/research/panels/intermittency-5c.png
+              alt: Conditioned velocity-increment PDFs at small separation, 50% volume fraction
+          caption: >
+            Distributions of velocity increments with both points in the carrier (cc), both in the droplets (dd) or across
+            the interface (cd), compared with single-phase turbulence (sp). At small separations (left: 10% volume fraction;
+            right: 50%) increments across the interface develop the widest, positively skewed tails.
+
+    - title: How small droplets form in turbulent multiphase flows
+      venue: Physical Review Fluids
+      year: 2024
+      url: https://doi.org/10.1103/PhysRevFluids.9.L072301
+      abstract: >
+        Where do the smallest droplets come from? We compared a classical emulsions in homogeneous and isotropic turbulence with numerical experiments in which
+        strong velocity gradients are damped, either in the whole mixture or only inside the droplets. Small droplets turn
+        out to be produced by the internal dynamics of large drops while they break: the intense vorticity and extreme
+        dissipation that accompany these events are a consequence of the break-up, not its cause.
+      rows:
+        - items:
+            - type: video
+              src: video/emulsions/small-droplets-vorticity.mp4
+              poster: video/emulsions/small-droplets-vorticity.jpg
+            - type: video
+              src: video/emulsions/small-droplets-breakup.mp4
+              poster: video/emulsions/small-droplets-breakup.jpg
+          caption: >
+            Left: droplets in turbulence, coloured by the vorticity inside the dispersed phase relative to a threshold value.
+            Right: a large droplet is stretched into a thin ligament; strong vorticity builds up near the neck just before it
+            pinches off into smaller droplets.
+
+    - title: Sub-Kolmogorov intermittency and multifractal dissipation in multiphase turbulence
+      venue: arXiv preprint
+      year: 2026
+      url: https://arxiv.org/abs/2606.05788
+      abstract: >
+        Multiphase turbulence displays stronger intermittency than its single-phase counterpart, yet the origin and
+        geometrical organization of its most intense small-scale fluctuations remain poorly understood. Using direct
+        numerical simulations of the incompressible Navier–Stokes equations with surface tension, we show that the local
+        dissipative cutoff broadens strongly in the presence of interfaces, with dissipative events extending deep into the
+        sub-Kolmogorov range. These events are spatially concentrated around topology-changing interfacial regions, namely
+        breakup and coalescence. A multifractal analysis of the dissipation field further reveals that, while the spectrum
+        above the Kolmogorov length, <i>η</i><sub>K</sub>, remains close to the single-phase case except for the most
+        singular tail, the near- and sub-Kolmogorov range develops a markedly broader singularity spectrum supported on
+        sparse intense structures. Our results show that breakup and coalescence do not simply perturb turbulence locally,
+        but imprint a distinct multifractal organization on dissipation in multiphase turbulence.
+      rows:
+        - narrow: true
+          items:
+            - src: img/research/emulsions/dissipation-render.webp
+              light_card: true # original colours, shown on a white card
+              alt: Droplet interfaces in a turbulent emulsion with close-ups of droplet interactions
+          caption: >
+            Iso-surfaces of the color function at 0.5, showing the liquid–liquid interface and colored by the local
+            Reynolds number Re(<i>η</i>) for <i>η</i>/<i>η</i><sub>K</sub> ≈ 0.6. Enlargements highlight representative
+            coalescence (blue) and breakup (red) events.
+
+- id: open-source-codes
+  page: true
+  title: Open-Source Code Development
+  short: GPU-accelerated solvers for interface-resolved simulations.
+  summary: >
+    Authored scalable, GPU-accelerated Direct Numerical Simulation (DNS) solvers utilizing Volume-of-Fluid and finite difference
+    methods for modern supercomputing architectures.
+  tags: [DNS, Volume-of-Fluid, finite differences, GPU, HPC]
+  links:
+    - label: FluTAS
+      url: https://github.com/Multiphysics-Flow-Solvers/FluTAS
+    - label: PARIS Simulator
+      url: http://www.ida.upmc.fr/~zaleski/paris/
+  cover:
+    type: video
+    src: video/covers/codes-cover.mp4
+    poster: video/covers/codes-cover.jpg
+  intro: >
+    Interface-resolved simulations of turbulent multiphase flows need billions of grid points and millions of time steps.
+    FluTAS was designed from the start to run efficiently on GPU supercomputers, and is released under the MIT licence.
+  note: More updates on our codes are coming soon.
+  feature:
+    type: image
+    src: img/research/codes/flutas-emulsion-render.webp
+    caption: >
+      An emulsion in homogeneous and isotropic turbulence simulated with FluTAS: droplet interfaces, with the magnitude of
+      the vorticity on the lateral planes.
+  studies:
+    - title: "FluTAS: A GPU-accelerated finite difference code for multiphase flows"
+      venue: Computer Physics Communications
+      year: 2023
+      url: https://doi.org/10.1016/j.cpc.2022.108602
+      abstract: >
+        FluTAS (Fluid Transport Accelerated Solver) simulates incompressible two-fluid flows, optionally with heat transfer.
+        Interfaces are captured with a mass-conserving Volume-of-Fluid method that handles break-up and coalescence
+        naturally, and the pressure is obtained with a direct FFT-based Poisson solver. The code is written in modern
+        Fortran, parallelised with MPI/OpenMP on CPUs and accelerated with OpenACC on GPUs; its modular design makes it
+        easy to swap numerical methods and add new physics. Besides validation benchmarks, the paper presents two
+        large-scale applications — emulsions in homogeneous turbulence and two-layer Rayleigh–Bénard convection — that
+        show how GPU acceleration brings large interface-resolved simulations within practical reach.
+      rows:
+        # Strong-scaling figure hidden: the scaling data are outdated.
+        # - narrow: true
+        #   items:
+        #     - src: img/research/panels/flutas-7.png
+        #       alt: Strong scaling of FluTAS on two GPU clusters
+        #   caption: >
+        #     Strong scaling on the Berzelius and MeluXina GPU clusters, from 16 to 128 GPUs, for grids of up to about one
+        #     billion points. A speed-up is always obtained, and the larger grid loses less efficiency because each GPU
+        #     stays better occupied.
+        - items:
+            - src: img/research/renders/flutas-14a.webp
+              dark_src: img/research/renders/flutas-14a-dark.webp
+              alt: Hot plumes in the bottom layer of two-layer Rayleigh–Bénard convection
+            - src: img/research/renders/flutas-14b.webp
+              dark_src: img/research/renders/flutas-14b-dark.webp
+              alt: Cold plumes in the top layer of two-layer Rayleigh–Bénard convection
+          caption: >
+            Two-layer Rayleigh–Bénard convection at Ra = 10⁸: hot plumes in the bottom layer (left) and cold plumes in the
+            top layer (right). The interface acts as a barrier that confines the plumes to each fluid.
+
+- id: diagnostics
+  title: Advanced Diagnostics & Statistics
+  short: Scale-by-scale budgets and space–time spectral tools.
+  summary: >
+    Developed on-the-fly multiscale statistical frameworks, including scale-by-scale energy budgets (e.g., Generalized Kolmogorov
+    Equations), space-time spectral diagnostics, and higher-order phase-coupling statistics.
+  tags: [Generalized Kolmogorov Equations, space–time spectra, phase coupling]
+
+- id: convection-waves
+  page: true
+  title: Thermal Convection & Wave Dynamics
+  short: Heat transfer and interfacial waves in layered convection.
+  summary: >
+    Analyzed non-linear transport, mixing, and surface wave interactions across thermal and buoyancy-driven multiphase flows.
+  tags: [thermal convection, surface waves, mixing]
+  cover:
+    type: video
+    src: video/covers/convection-cover.mp4
+    poster: video/covers/convection-cover.jpg
+  intro: >
+    Two immiscible fluid layers heated from below and cooled from above are a model for many natural and industrial
+    systems. The deformable interface between them couples heat transfer, turbulence and interfacial waves.
+  feature:
+    type: video
+    src: video/convection/interface-elevation.mp4
+    poster: video/convection/interface-elevation.jpg
+    caption: Time evolution of the elevation of the deformable interface separating the two fluid layers.
+  studies:
+    - title: Effects of Rayleigh and Weber numbers on two-layer turbulent Rayleigh–Bénard convection
+      venue: Journal of Fluid Mechanics
+      year: 2024
+      url: https://doi.org/10.1017/jfm.2024.805
+      abstract: >
+        We explored, with direct numerical simulations, a previously unexplored range of Rayleigh (10⁶–10⁸) and Weber
+        (10²–10³) numbers. Heat transfer and flow intensity depend only weakly on the Weber number and agree with the
+        extended Grossmann–Lohse theory for two fluid layers, with a much stronger flow in the lighter fluid. The interface
+        fluctuates more at larger Weber and smaller Rayleigh numbers, which also raises the temperature fluctuations next to
+        it. Spectra of the interface elevation reveal a range of capillary waves, while the space–time spectra peak between
+        the predictions for capillary and gravity–capillary waves: temperature gradients strongly alter the gravitational
+        energy of the interfacial waves.
+      rows:
+        - items:
+            - src: img/research/panels/convection-13a.png
+              alt: Space–time spectrum of the interface elevation, Ra = 10^6, We = 100
+            - src: img/research/panels/convection-13b.png
+              alt: Space–time spectrum of the interface elevation, Ra = 10^7, We = 100
+            - src: img/research/panels/convection-13c.png
+              alt: Space–time spectrum of the interface elevation, Ra = 10^8, We = 100
+          caption: >
+            Space–time spectra of the interface elevation at We = 100, for Ra = 10⁶, 10⁷ and 10⁸ (left to right). Crosses mark
+            the spectral maxima, which fall between the dispersion relations of capillary (black dashed) and
+            gravity–capillary waves (red dashed); dotted lines mark the capillary frequency and wavenumber.
+        - items:
+            - src: img/research/panels/convection-13d.png
+              alt: Space–time spectrum of the interface elevation, Ra = 10^6, We = 1000
+            - src: img/research/panels/convection-13e.png
+              alt: Space–time spectrum of the interface elevation, Ra = 10^7, We = 1000
+            - src: img/research/panels/convection-13f.png
+              alt: Space–time spectrum of the interface elevation, Ra = 10^8, We = 1000
+          caption: The same spectra at We = 1000, for Ra = 10⁶, 10⁷ and 10⁸ (left to right).
+
+- id: experimental-validation
+  title: Experimental Validation
+  short: Simulations validated against laboratory data.
+  summary: >
+    Collaborated closely with experimental groups to validate high-resolution DNS solvers against complex physical data.
+  tags: [validation, collaborations]

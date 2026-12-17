@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% assign cv = site.data.cv %}
+<header class="page-hero cv-hero">
+  <div>
+    {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1 class="page-title">{{ site.first_name }} {{ site.last_name }}</h1>
+    {% if cv.headline %}<p class="page-intro">{{ cv.headline }}</p>{% endif %}
+  </div>
+  {% if page.cv_pdf %}
+    <a class="btn-line" href="{{ page.cv_pdf | relative_url }}" target="_blank" rel="noopener"
+      ><i class="fa-regular fa-file-pdf"></i> Download PDF</a
+    >
+  {% endif %}
+</header>
+
+<div class="cv">
+  {% for section in cv.sections %}
+    <section class="cv-section">
+      <h2 class="cv-section-title">{{ section.title }}</h2>
+      <div class="cv-entries">
+        {% if section.text %}<div class="cv-text">{{ section.text | markdownify }}</div>{% endif %}
+        {% for entry in section.entries %}
+          <div class="cv-entry">
+            <div class="cv-when">{{ entry.when }}</div>
+            <div class="cv-what">
+              <p class="cv-title">{{ entry.what }}</p>
+              {% if entry.where %}<p class="cv-where">{{ entry.where }}</p>{% endif %}
+              {% if entry.details %}<p class="cv-details">{{ entry.details }}</p>{% endif %}
+              {% if entry.link %}
+                <p class="cv-details">
+                  <a href="{{ entry.link.url }}" target="_blank" rel="noopener">{{ entry.link.label }} <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>
+                </p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+        {% if section.items %}
+          <ul class="tags">
+            {% for item in section.items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </section>
+  {% endfor %}
+</div>

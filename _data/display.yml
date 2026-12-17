@@ -1,0 +1,5 @@
+# Display options for research media.
+# invert_videos: in the theme whose background differs from a video's own background,
+# show the video with inverted colours so that its background blends with the page.
+# Set to false to always show videos with their original colours.
+invert_videos: true

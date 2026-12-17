@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<header class="page-hero">
+  {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+  <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
+  {% if page.intro %}<p class="page-intro">{{ page.intro }}</p>{% endif %}
+</header>
+
+<div class="topic-grid">
+  {% assign k = 0 %}
+  {% for t in site.data.research %}
+    {% if t.page %}
+      {% assign k = k | plus: 1 %}
+      <a class="topic-card reveal" href="{{ '/research/' | append: t.id | append: '/' | relative_url }}">
+        <div class="topic-cover">
+          {% include research-media.liquid m=t.cover autoplay=true label=t.title %}
+        </div>
+        <div class="topic-card-body">
+          <h2>{{ t.title }}</h2>
+          <p>{{ t.short }}</p>
+          <span class="topic-more">Explore <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<section class="topic-also reveal" aria-label="Cross-cutting expertise">
+  <p class="eyebrow">Across all projects</p>
+  <div class="topic-also-grid">
+    {% for t in site.data.research %}
+      {% unless t.page %}
+        <div class="topic-also-item">
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.summary }}</p>
+        </div>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>
+
+{% include autoplay-videos.liquid %}
+<script defer src="{{ '/assets/js/flowfield.js' | relative_url | bust_file_cache }}"></script>
